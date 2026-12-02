@@ -48,11 +48,12 @@ def get_gene_header_to_gene_function_dict(
             if line.startswith("#"):
                 pass
             else :
+                fields = line.rstrip("\n").split("\t")
                 try:
-                    gene_to_function_dict[line.split("\t")[5]] = [
-                        line.split("\t")[0],
-                        line.split("\t")[7],
-                        line.split("\t")[8]
+                    gene_to_function_dict[fields[5]] = [
+                        fields[0],
+                        fields[7],
+                        fields[8]
                     ]
                 except KeyError:
                     problematic_line = line.split("\t")
