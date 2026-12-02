@@ -54,8 +54,8 @@ if __name__ == "__main__":
     df = df.drop(df.index[0])
     df = df.astype(float)
 
-    # Keep only the 1000 for testing
-    df = df.iloc[:, : args.n_features]
+    if args.n_features > 0:
+        df = df.iloc[:, : args.n_features]
 
     if df.to_numpy().std() == 0:
         print(
