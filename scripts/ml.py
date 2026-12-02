@@ -56,6 +56,8 @@ if __name__ == "__main__":
 
     if args.n_features > 0:
         df = df.iloc[:, : args.n_features]
+    if df.shape[1] < 2:
+        sys.exit("ERROR: at least 2 unitigs are needed for the 2-D PCA.")
 
     if df.to_numpy().std() == 0:
         print(
