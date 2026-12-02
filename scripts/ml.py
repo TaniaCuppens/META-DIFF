@@ -62,7 +62,7 @@ if __name__ == "__main__":
             "Error: Unitigs have the same quantification in all samples.",
             file=sys.stderr,
         )
-        exit(0)
+        sys.exit(1)
 
     Y = np.array(df.index)
     # remove the dots and everything after control or case in Y

@@ -61,8 +61,7 @@ def verif_input(path: Union[str, bytes, os.PathLike]):
     """
     path = str(path)
     if not os.path.isfile(path):
-        print(f"ERROR: file {path} does not exist or is not a file.")
-        sys.exit()
+        sys.exit(f"ERROR: file {path} does not exist or is not a file.")
 
 
 def verif_output(path: Union[str, bytes, os.PathLike], prefix: str):
@@ -74,8 +73,7 @@ def verif_output(path: Union[str, bytes, os.PathLike], prefix: str):
     """
     path = str(path)
     if not os.path.isdir(path):
-        print(f"ERROR: folder {path} not found.")
-        sys.exit()
+        sys.exit(f"ERROR: folder {path} not found.")
     if os.path.isfile(path + "/" + prefix + ".aggregated.fa"):
         print(f"ERROR: folder {path} contains a '{prefix}.aggregated.fa' file already.")
         sys.exit()
@@ -119,8 +117,7 @@ def load_pvalue_dict(path: Union[str, bytes, os.PathLike]) -> dict[str, float]:
                     size += sum(map(sys.getsizeof, kmer_2_pvalue.values())) + sum(
                         map(sys.getsizeof, kmer_2_pvalue.keys())
                     )
-                    print(size)
-                    exit()
+                    sys.exit(f"ERROR: out of memory, dictionary size {size} bytes.")
     return kmer_2_pvalue
 
 
