@@ -66,7 +66,7 @@ def verif_input(path: Union[str, bytes, os.PathLike]):
 
 def verif_output(path: Union[str, bytes, os.PathLike], prefix: str):
     """
-    Checks that the output directory exists and that no file with output name exists already.
+    Checks that the output directory exists.
     :param path : string or path-like object to the output directory.
     :param prefix : string for the output file prefix.
     :return: nothing
@@ -74,9 +74,6 @@ def verif_output(path: Union[str, bytes, os.PathLike], prefix: str):
     path = str(path)
     if not os.path.isdir(path):
         sys.exit(f"ERROR: folder {path} not found.")
-    if os.path.isfile(path + "/" + prefix + ".aggregated.fa"):
-        print(f"ERROR: folder {path} contains a '{prefix}.aggregated.fa' file already.")
-        sys.exit()
 
 
 def write_output(
