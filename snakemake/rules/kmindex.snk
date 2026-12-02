@@ -56,8 +56,8 @@ rule get_query:
     threads: 1  
     shell:
         """
-        awk -v n={params.top_unitigs} '/^>/ {{c++}} c <= n' {input.case} > {output.query}
-        awk -v n={params.top_unitigs} '/^>/ {{c++}} c <= n' {input.control} >> {output.query}
+        awk -v n={params.top_unitigs} '/^>/ {{c++; sub(/^>/, ">case_")}} c <= n' {input.case} > {output.query}
+        awk -v n={params.top_unitigs} '/^>/ {{c++; sub(/^>/, ">control_")}} c <= n' {input.control} >> {output.query}
         """
 
 rule kmindex_query:
