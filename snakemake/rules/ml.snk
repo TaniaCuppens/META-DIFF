@@ -20,10 +20,11 @@ rule machine_learning:
         stderr = config["project_path"] + config['experiment_name'] + "/logs/machine_learning.stderr"
     shell:
         """
-        sed -i 's/control[0-9]*/control/g;s/case[0-9]*/case/g' {input.matrix}
+        mkdir -p {params.output}
+        sed 's/control[0-9]*/control/g;s/case[0-9]*/case/g' {input.matrix} > {params.output}/biomarkers.classes.tsv
         export NEPTUNE_API_TOKEN={params.neptune_key}
         export NEPTUNE_PROJECT_NAME={params.experiment_name}
-        python3 {params.script_path} --input {input.matrix} --output {params.output} --log_neptune {params.log_neptune} \
+        python3 {params.script_path} --input {params.output}/biomarkers.classes.tsv --output {params.output} --log_neptune {params.log_neptune} \
         --log_shap {params.log_shap} --n_splits {params.n_splits} --n_calls {params.n_calls} --experiment_name {params.experiment_name} > {log.stdout} 2> {log.stderr}
         """
 
