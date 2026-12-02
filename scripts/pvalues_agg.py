@@ -88,8 +88,8 @@ def write_output(
     """
     with open(path + "/" + prefix + ".aggregated.fa", "w") as f:
         for i in list_unitigs:
-            f.write(i.header + "_pval=" + str(i.pvalue))
-            f.write("\n" + i.sequence)
+            f.write(i.header + "_pval=" + str(i.pvalue) + "\n")
+            f.write(i.sequence + "\n")
 
 
 def load_pvalue_dict(path: Union[str, bytes, os.PathLike]) -> dict[str, float]:
@@ -154,7 +154,7 @@ def make_unitig(sequence: str, kmer_dict: dict[str, float], header: str) -> obje
     :return: an object of class Unitig
     """
     list_kmer_pvalues = []
-    for i in range(0, len(sequence) - 31):
+    for i in range(len(sequence) - 31 + 1):
         kmer = str(sequence[i : i + 31])
         try:
             list_kmer_pvalues.append(kmer_dict[kmer])
@@ -180,7 +180,7 @@ def load_unitigs(
             if line.startswith(">"):
                 header = line.rstrip("\n")
             else:
-                sequence = line
+                sequence = line.rstrip("\n")
                 unitig = make_unitig(
                     sequence=sequence, kmer_dict=kmer_dict, header=header
                 )
